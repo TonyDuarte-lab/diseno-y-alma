@@ -912,7 +912,7 @@
 
   /* WhatsApp floating button */
   .wa-float{
-    position:fixed;bottom:90px;right:24px;z-index:200;
+    position:fixed;bottom:20px;right:20px;z-index:200;
     width:58px;height:58px;border-radius:50%;
     background:linear-gradient(135deg,#25d366,#128c7e);
     display:flex;align-items:center;justify-content:center;
@@ -1147,11 +1147,28 @@
   .steps.compact .step{padding:20px;}
   .why-pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px;}
   .why-pills span{border:1px solid rgba(255,122,26,.35);border-radius:30px;padding:9px 16px;font-size:.9rem;background:rgba(255,122,26,.06);}
+
+  /* Fiestas 2026: ticker rojo/verde y lucecitas finas debajo (se apaga solo el 7/1/2027) */
+  .xmas-lights{position:fixed;top:34px;left:0;right:0;height:5px;z-index:111;pointer-events:none;
+    background:radial-gradient(circle,#ffd35c 0 1.6px,transparent 2.2px) 0 0/22px 5px,
+               radial-gradient(circle,#ff4d4d 0 1.6px,transparent 2.2px) 11px 0/22px 5px;
+    animation:xmasTwinkle 2.4s ease-in-out infinite;}
+  @keyframes xmasTwinkle{0%,100%{opacity:.55}50%{opacity:1}}
+  @media (prefers-reduced-motion: reduce){.xmas-lights{animation:none;}}
 </style>
 </head>
 <body>
 
 <div class="ticker">
+  <div class="xmas-lights xmas-only" aria-hidden="true"></div>
+  <div class="ticker-track ticker-xmas" aria-hidden="true">
+    <span>🎄 Felices fiestas les desea Diseño &amp; Alma</span>
+    <span>✨ Presupuesto sin cargo con tus medidas</span>
+    <span>🔥 Diseños 100% a medida</span>
+    <span>🎄 Felices fiestas les desea Diseño &amp; Alma</span>
+    <span>✨ Presupuesto sin cargo con tus medidas</span>
+    <span>🔥 Diseños 100% a medida</span>
+  </div>
   <div class="ticker-track ticker-normal" aria-hidden="true">
     <span>🚚 Trabajos a domicilio en todo Buenos Aires</span>
     <span>📝 Presupuesto sin cargo con tus medidas</span>
@@ -1332,7 +1349,6 @@
       <div class="cat-card"><img loading="lazy" src="img/trabajos/negro-integral-ladrillo.webp" width="900" height="1200" decoding="async" alt="Frente negro de piso a techo junto a pared de ladrillo"><div class="glow"></div><h3>De piso a techo</h3></div>
       <div class="cat-card"><img loading="lazy" src="img/trabajos/negro-campana-blanca.webp" width="900" height="1200" decoding="async" alt="Frente negro bajo campana blanca"><div class="glow"></div><h3>Bajo campana existente</h3></div>
       <div class="cat-card"><img loading="lazy" src="img/trabajos/negro-doble-boca.webp" width="900" height="1200" decoding="async" alt="Frente negro con doble boca de parrilla"><div class="glow"></div><h3>Doble boca</h3></div>
-      <div class="cat-card"><img loading="lazy" src="img/trabajos/negro-revestimiento-amarillo.webp" width="900" height="1200" decoding="async" alt="Frente negro en parrilla con revestimiento amarillo"><div class="glow"></div><h3>Sobre parrilla existente</h3></div>
       <div class="cat-card"><img loading="lazy" src="img/trabajos/negro-cocina-marmol.webp" width="1200" height="1200" decoding="async" alt="Frente negro integrado a cocina con mármol"><div class="glow"></div><h3>Integrado a la cocina</h3></div>
       <div class="cat-card"><img loading="lazy" src="img/trabajos/negro-lavadero.webp" width="900" height="1200" decoding="async" alt="Frente negro con guillotina abierta"><div class="glow"></div><h3>Guillotina abierta</h3></div>
       <div class="cat-card"><img loading="lazy" src="img/trabajos/negro-cerrado.webp" width="900" height="1200" decoding="async" alt="Frente negro con guillotina cerrada"><div class="glow"></div><h3>Guillotina cerrada</h3></div>
@@ -1347,20 +1363,7 @@
   <div class="cat-dots" id="catDots" aria-label="Elegir foto del catálogo"></div>
 </section>
 
-<section class="ba-section" id="antes-despues">
-  <div class="section-head" style="text-align:center;margin:0 auto 36px;">
-    <div class="eyebrow" style="justify-content:center;">Antes y después</div>
-    <h2>Del hueco al frente terminado</h2>
-    <p style="margin:0 auto;">Deslizá para comparar cómo estaba la parrilla y cómo quedó.</p>
-  </div>
-  <div class="ba" id="ba1">
-    <img src="img/antes-despues/despues-1.webp" width="960" height="1280" alt="Después: frente negro instalado" loading="lazy">
-    <div class="ba-before"><img src="img/antes-despues/antes-1.webp" width="960" height="1280" alt="Antes: parrilla sin frente" loading="lazy"></div>
-    <span class="ba-label l">Antes</span><span class="ba-label r">Después</span>
-    <div class="ba-handle"><span>‹ ›</span></div>
-    <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después">
-  </div>
-</section>
+<!--ANTES_DESPUES: pendiente de fotos reales-->
 
 <section class="videos" id="videos">
   <div class="section-head" style="text-align:center;margin:0 auto 36px;">
@@ -1495,8 +1498,8 @@
     <div class="edif-fotos">
       <img loading="lazy" src="img/edificios/vb-1.webp" width="900" height="1200" alt="Relevamiento de medidas en nicho de parrilla de un edificio en obra">
       <img loading="lazy" src="img/edificios/vb-3.webp" width="900" height="1200" alt="Toma de medidas en unidad de edificio en Villa Bosch">
-      <img loading="lazy" src="img/edificios/vb-5.webp" width="900" height="1200" alt="Nicho de parrilla en edificio en obra">
-      <video controls preload="none" poster="videos/edificio-villa-bosch.jpg" playsinline><source src="videos/edificio-villa-bosch.mp4" type="video/mp4"></video>
+      <img loading="lazy" src="img/edificios/vb-2.webp" width="675" height="1200" alt="Relevamiento de medidas en otra unidad del edificio">
+      <video controls muted preload="none" poster="videos/edificio-villa-bosch.jpg" playsinline><source src="videos/edificio-villa-bosch.mp4" type="video/mp4"></video>
     </div>
   </div>
 </section>
@@ -2242,6 +2245,9 @@ tick();
       r.addEventListener('input', set); set();
     });
   })();
+</script>
+<script>
+  (function(){ if(new Date() < new Date('2027-01-07T00:00:00-03:00')) document.body.classList.add('xmas-on'); })();
 </script>
 </body>
 </html>

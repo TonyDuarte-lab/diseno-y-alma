@@ -910,7 +910,7 @@
 
   /* WhatsApp floating button */
   .wa-float{
-    position:fixed;bottom:90px;right:24px;z-index:200;
+    position:fixed;bottom:20px;right:20px;z-index:200;
     width:58px;height:58px;border-radius:50%;
     background:linear-gradient(135deg,#25d366,#128c7e);
     display:flex;align-items:center;justify-content:center;
@@ -1098,19 +1098,74 @@
 .cfg-sub small{display:block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--fire-2);margin-bottom:6px}
 .cfg-equipo:not(.on){border-style:dashed;border-color:rgba(255,122,26,.5)}
 .cfg-help{font-size:.75rem;color:var(--text-dim);margin-top:5px}
+
+  /* ---------- Rediseño dic-2026: carruseles, antes/después, edificios ---------- */
+  section{padding:84px 6vw;}
+  .dya-carousel{position:relative;}
+  .dya-track{display:flex !important;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:none;grid-template-columns:none !important;}
+  .dya-track::-webkit-scrollbar{display:none;}
+  .dya-track > *{flex:0 0 78%;scroll-snap-align:center;}
+  @media(min-width:640px){ .dya-track > *{flex-basis:44%;} }
+  @media(min-width:1000px){ .dya-track > *{flex-basis:31%;} }
+  .dya-track .cat-card,.dya-track .cat-card.wide{min-height:0;aspect-ratio:3/4;grid-column:auto;}
+  .dya-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:46px;height:46px;border-radius:50%;
+    border:1px solid rgba(255,122,26,.5);background:rgba(10,6,3,.75);color:#fff;font-size:1.8rem;line-height:1;cursor:pointer;display:none;}
+  .dya-arrow.prev{left:-8px;} .dya-arrow.next{right:-8px;}
+  .dya-arrow:hover{background:rgba(255,122,26,.35);}
+  @media(min-width:760px){ .dya-arrow{display:block;} }
+  .vid-card{margin:0;border-radius:18px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.08);}
+  .vid-card video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000;}
+  .vid-card figcaption{padding:12px 14px;font-size:.9rem;color:var(--text-dim);}
+  @media(min-width:1000px){ .vid-track > *{flex-basis:23%;} }
+  .color-track .color-card{min-width:0;}
+  .color-track .color-img{aspect-ratio:3/4;object-fit:cover;width:100%;height:auto;}
+  /* Antes / después */
+  .ba{position:relative;max-width:520px;margin:0 auto;border-radius:20px;overflow:hidden;aspect-ratio:3/4;user-select:none;border:1px solid rgba(255,122,26,.3);}
+  .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .ba-before{position:absolute;inset:0;clip-path:inset(0 50% 0 0);}
+  .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;}
+  .ba-handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#ff7a1a;transform:translateX(-50%);pointer-events:none;}
+  .ba-handle span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#ff7a1a;color:#000;font-weight:800;border-radius:30px;padding:8px 10px;font-size:.9rem;white-space:nowrap;}
+  .ba-label{position:absolute;top:14px;padding:5px 12px;border-radius:20px;background:rgba(0,0,0,.65);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;pointer-events:none;}
+  .ba-label.l{left:14px;} .ba-label.r{right:14px;}
+  .ba-zona{text-align:center;color:var(--text-dim);margin-top:14px;}
+  /* Edificios */
+  .edificios{background:linear-gradient(180deg,rgba(255,122,26,.06),transparent);}
+  .edif-grid{display:grid;gap:36px;align-items:center;}
+  @media(min-width:900px){ .edif-grid{grid-template-columns:1fr 1fr;} }
+  .edif-copy h2{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.05;margin:14px 0 18px;}
+  .edif-copy p{color:var(--text-dim);line-height:1.6;}
+  .edif-list{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px;}
+  .edif-list li{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px 14px;}
+  .edif-caso{margin:18px 0 22px;}
+  .edif-fotos{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .edif-fotos img,.edif-fotos video{width:100%;height:clamp(200px,26vw,300px) !important;min-height:0 !important;max-height:none;object-fit:cover;border-radius:14px;background:#000;display:block;}
+  /* Nosotros compacto */
+  .steps.compact{margin-top:10px;}
+  .steps.compact .step{padding:20px;}
+  .why-pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px;}
+  .why-pills span{border:1px solid rgba(255,122,26,.35);border-radius:30px;padding:9px 16px;font-size:.9rem;background:rgba(255,122,26,.06);}
+
+  /* Fiestas 2026: ticker rojo/verde y lucecitas finas debajo (se apaga solo el 7/1/2027) */
+  .xmas-lights{position:fixed;top:34px;left:0;right:0;height:5px;z-index:111;pointer-events:none;
+    background:radial-gradient(circle,#ffd35c 0 1.6px,transparent 2.2px) 0 0/22px 5px,
+               radial-gradient(circle,#ff4d4d 0 1.6px,transparent 2.2px) 11px 0/22px 5px;
+    animation:xmasTwinkle 2.4s ease-in-out infinite;}
+  @keyframes xmasTwinkle{0%,100%{opacity:.55}50%{opacity:1}}
+  @media (prefers-reduced-motion: reduce){.xmas-lights{animation:none;}}
 </style>
 </head>
 <body>
 
 <div class="ticker">
-  <a class="ticker-link xmas-only" href="#presupuesto" aria-label="Encargá tu frente para las fiestas hasta el 24/11"></a>
+  <div class="xmas-lights xmas-only" aria-hidden="true"></div>
   <div class="ticker-track ticker-xmas" aria-hidden="true">
-    <span>🎄 ¿Querés tu frente de parrilla para las fiestas? Encargalo hasta el 24/11</span>
-    <span>🎁 Estrenalo en Navidad y Año Nuevo</span>
-    <span>⭐ Pedí tu presupuesto con tus medidas →</span>
-    <span>🎄 ¿Querés tu frente de parrilla para las fiestas? Encargalo hasta el 24/11</span>
-    <span>🎁 Estrenalo en Navidad y Año Nuevo</span>
-    <span>⭐ Pedí tu presupuesto con tus medidas →</span>
+    <span>🎄 Felices fiestas les desea Diseño &amp; Alma</span>
+    <span>✨ Presupuesto sin cargo con tus medidas</span>
+    <span>🔥 Diseños 100% a medida</span>
+    <span>🎄 Felices fiestas les desea Diseño &amp; Alma</span>
+    <span>✨ Presupuesto sin cargo con tus medidas</span>
+    <span>🔥 Diseños 100% a medida</span>
   </div>
   <div class="ticker-track ticker-normal" aria-hidden="true">
     <span>🚚 Trabajos a domicilio en todo Buenos Aires</span>
@@ -1129,13 +1184,13 @@
   </div>
   <div class="nav-links">
     <a href="#inicio">Inicio</a>
-    <a href="#equipos">Equipos</a>
-    <a href="#nosotros">Nosotros</a>
     <a href="#catalogo">Trabajos</a>
+    <a href="#videos">Videos</a>
+    <a href="#equipos">Equipos</a>
     <a href="#colores">Colores</a>
-    <a href="#proceso">Proceso</a>
+    <a href="#edificios">Edificios</a>
+    <a href="#nosotros">Nosotros</a>
     <a href="#presupuesto">Presupuesto</a>
-    <a href="#contacto">Contacto</a>
   </div>
   <a class="nav-cta" href="https://wa.me/5491161502751?text=Hola%21%20Vengo%20de%20disenoyalma.com.ar%20y%20quiero%20cotizar%20un%20frente%20de%20parrilla." target="_blank" rel="noopener">Cotizar</a>
   <button type="button" class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
@@ -1145,13 +1200,13 @@
 
 <div class="nav-mobile-panel" id="navMobilePanel">
   <a href="#inicio">Inicio</a>
-  <a href="#equipos">Equipos</a>
-  <a href="#nosotros">Nosotros</a>
   <a href="#catalogo">Trabajos</a>
+  <a href="#videos">Videos</a>
+  <a href="#equipos">Equipos</a>
   <a href="#colores">Colores</a>
-  <a href="#proceso">Proceso</a>
+  <a href="#edificios">Edificios</a>
+  <a href="#nosotros">Nosotros</a>
   <a href="#presupuesto">Presupuesto</a>
-  <a href="#contacto">Contacto</a>
   <a class="nav-cta" href="https://wa.me/5491161502751?text=Hola%21%20Vengo%20de%20disenoyalma.com.ar%20y%20quiero%20cotizar%20un%20frente%20de%20parrilla." target="_blank" rel="noopener">Cotizar por WhatsApp</a>
 </div>
 <header class="hero" id="inicio">
@@ -1174,12 +1229,6 @@
       </div>
       <div class="hero-form-wrap" id="presupuesto">
         <div class="hero-form-card">
-          <div class="xmas-card xmas-only">
-            <div class="xmas-kicker">🎄 Especial fiestas</div>
-            <h3>¿Querés tu frente de parrilla antes de las fiestas?</h3>
-            <p>Encargalo <strong>hasta el 24/11</strong> y estrenalo en Navidad y Año Nuevo. Dejanos tus medidas acá abajo y te cotizamos en el día.</p>
-            <span class="xmas-count" id="xmasCount"></span>
-          </div>
           <h2>Contanos tu proyecto</h2>
           <p>Completá tus datos y te contactamos por WhatsApp con tu presupuesto, sin cargo.</p>
           <div class="cfg-price"><small>Precio desde</small><strong>$2.375.000</strong><span>Frente con puerta guillotina y bajo parrilla incluido</span></div>
@@ -1283,25 +1332,69 @@
   </div>
 </header>
 
-<section class="testimonial">
-  <div class="section-head" style="text-align:center;margin:0 auto 40px;">
-    <div class="eyebrow" style="justify-content:center;">Conocé nuestro trabajo</div>
-    <h2>Así trabajamos</h2>
-    <p style="margin:0 auto;">Leo, de Diseño &amp; Alma, te muestra el tipo de trabajo que hacemos.</p>
+<section class="catalog" id="catalogo">
+  <div class="section-head">
+    <div class="eyebrow">Trabajos realizados</div>
+    <h2>Cada proyecto, a medida</h2>
+    <p>Frentes que fabricamos e instalamos en casas de Buenos Aires. Tocá una foto para verla grande.</p>
   </div>
-  <div class="testimonial-wrap">
-    <div class="testimonial-video-frame">
-      <video id="testimonialVideo" controls muted preload="none" poster="videos/poster5.jpg" playsinline aria-label="Leo de Diseño y Alma mostrando un frente de parrilla línea Premium: guillotina, puertas con cierre suave y bajo mesada">
-        <source src="videos/video5_leo_premium.mp4" type="video/mp4">
-      </video>
-      <button type="button" id="testimonialUnmute" class="testimonial-unmute">🔇 Activar sonido</button>
+  <div class="dya-carousel">
+    <button type="button" class="dya-arrow prev" aria-label="Anterior">‹</button>
+    <div class="cat-grid dya-track" id="catalogo-fotos">
+      <div class="cat-card"><img loading="lazy" src="img/trabajos/negro-cocina-madera.webp" width="900" height="1200" decoding="async" alt="Frente negro integrado a la cocina con techo de madera"><div class="glow"></div><h3>Frente integral con cocina</h3></div>
+      <div class="cat-card"><img loading="lazy" src="img/trabajos/gris-anafe-jardin.webp" width="900" height="1200" decoding="async" alt="Frente con anafe y bajo mesada frente al jardín"><div class="glow"></div><h3>Con anafe y bajo mesada</h3></div>
+      <div class="cat-card"><img loading="lazy" src="img/trabajos/negro-guarda-ceramica.webp" width="900" height="1200" decoding="async" alt="Frente negro con guillotina y revestimiento cerámico"><div class="glow"></div><h3>Guillotina y bajo parrilla</h3></div>
+      <div class="cat-card"><img loading="lazy" src="img/trabajos/negro-integral-ladrillo.webp" width="900" height="1200" decoding="async" alt="Frente negro de piso a techo junto a pared de ladrillo"><div class="glow"></div><h3>De piso a techo</h3></div>
+      <div class="cat-card"><img loading="lazy" src="img/trabajos/negro-campana-blanca.webp" width="900" height="1200" decoding="async" alt="Frente negro bajo campana blanca"><div class="glow"></div><h3>Bajo campana existente</h3></div>
+      <div class="cat-card"><img loading="lazy" src="img/trabajos/negro-doble-boca.webp" width="900" height="1200" decoding="async" alt="Frente negro con doble boca de parrilla"><div class="glow"></div><h3>Doble boca</h3></div>
+      <div class="cat-card"><img loading="lazy" src="img/trabajos/negro-cocina-marmol.webp" width="1200" height="1200" decoding="async" alt="Frente negro integrado a cocina con mármol"><div class="glow"></div><h3>Integrado a la cocina</h3></div>
+      <div class="cat-card"><img loading="lazy" src="img/trabajos/negro-lavadero.webp" width="900" height="1200" decoding="async" alt="Frente negro con guillotina abierta"><div class="glow"></div><h3>Guillotina abierta</h3></div>
+      <div class="cat-card"><img loading="lazy" src="img/trabajos/negro-cerrado.webp" width="900" height="1200" decoding="async" alt="Frente negro con guillotina cerrada"><div class="glow"></div><h3>Guillotina cerrada</h3></div>
+      <div class="cat-card"><img loading="lazy" src="img/trabajos/negro-beige-horno.webp" width="675" height="1200" decoding="async" alt="Frente negro junto a horno en quincho"><div class="glow"></div><h3>Quincho con horno</h3></div>
+      <div class="cat-card"><img loading="lazy" src="img/trabajos/negro-ladrillo-bajo-mesada.webp" width="900" height="1200" decoding="async" alt="Frente negro con bajo mesada junto a ladrillo"><div class="glow"></div><h3>Frente + bajo mesada</h3></div>
+      <div class="cat-card"><img loading="lazy" src="img/catalogo-guillotina.webp" width="960" height="1280" decoding="async" alt="Parrilla con guillotina abierta"><div class="glow"></div><h3>Guillotina con aislante térmico</h3><div class="tag">Controlamos el calor en el interior</div></div>
+      <div class="cat-card"><img loading="lazy" src="img/catalogo-cajones.webp" width="960" height="1280" decoding="async" alt="Detalle de cajones y herrajes"><div class="glow"></div><h3>Cajones y puertas</h3><div class="tag">Herrajes reforzados con cierre suave</div></div>
+      <div class="cat-card"><img loading="lazy" src="img/catalogo-pileta.webp" width="960" height="1280" decoding="async" alt="Instalación exterior junto a la pileta"><div class="glow"></div><h3>Instalación exterior</h3><div class="tag">Pintura de alta resistencia para intemperie</div></div>
     </div>
-    <div class="testimonial-cta" id="testimonialCta">
-      <p>¿Querés un resultado <strong>así</strong> en tu casa?</p>
-      <a class="btn btn-primary" href="#presupuesto" id="testimonialCtaBtn">
-        Pedí tu presupuesto <span class="arrow">→</span>
-      </a>
+    <button type="button" class="dya-arrow next" aria-label="Siguiente">›</button>
+  </div>
+  <div class="cat-dots" id="catDots" aria-label="Elegir foto del catálogo"></div>
+</section>
+
+<section class="ba-section" id="antes-despues">
+  <div class="section-head" style="text-align:center;margin:0 auto 36px;">
+    <div class="eyebrow" style="justify-content:center;">Antes y después</div>
+    <h2>Del hueco al frente terminado</h2>
+    <p style="margin:0 auto;">Deslizá para comparar cómo estaba la parrilla y cómo quedó.</p>
+  </div>
+  <div class="ba" id="ba1">
+    <img src="img/antes-despues/despues-2.webp" width="960" height="1280" alt="Después: frente negro con guillotina y bajo parrilla terminado" loading="lazy">
+    <div class="ba-before"><img src="img/antes-despues/antes-2.webp" width="960" height="1280" alt="Antes: parrilla de ladrillo sin frente" loading="lazy"></div>
+    <span class="ba-label l">Antes</span><span class="ba-label r">Después</span>
+    <div class="ba-handle"><span>‹ ›</span></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después">
+  </div>
+</section>
+
+<section class="videos" id="videos">
+  <div class="section-head" style="text-align:center;margin:0 auto 36px;">
+    <div class="eyebrow" style="justify-content:center;">Videos</div>
+    <h2>Mirá cómo trabajamos</h2>
+    <p style="margin:0 auto;">Fabricación, instalación y clientes estrenando su frente.</p>
+  </div>
+  <div class="dya-carousel">
+    <button type="button" class="dya-arrow prev" aria-label="Anterior">‹</button>
+    <div class="dya-track vid-track">
+      <figure class="vid-card"><video id="testimonialVideo" controls muted preload="none" poster="videos/poster5.jpg" playsinline><source src="videos/video5_leo_premium.mp4" type="video/mp4"></video><figcaption>Leo te muestra un frente Premium</figcaption></figure>
+      <figure class="vid-card"><video id="clientVideo" controls muted preload="none" poster="videos/poster4_hd.jpg" playsinline><source src="videos/video4_cliente_hd.mp4" type="video/mp4"></video><figcaption>"La verdad que otro nivel": un cliente con su frente</figcaption></figure>
+      <figure class="vid-card"><video controls preload="none" poster="videos/trabajo-terminacion.jpg" playsinline><source src="videos/trabajo-terminacion.mp4" type="video/mp4"></video><figcaption>Así queda terminado</figcaption></figure>
+      <figure class="vid-card"><video controls preload="none" poster="videos/trabajo-instalacion-horno.jpg" playsinline><source src="videos/trabajo-instalacion-horno.mp4" type="video/mp4"></video><figcaption>Instalación en un quincho con horno</figcaption></figure>
+      <figure class="vid-card"><video controls preload="none" poster="videos/trabajo-frente-terminado.jpg" playsinline><source src="videos/trabajo-frente-terminado.mp4" type="video/mp4"></video><figcaption>Frente terminado, listo para usar</figcaption></figure>
+      <figure class="vid-card"><video controls preload="none" poster="videos/trabajo-parrilla-funcionando.jpg" playsinline><source src="videos/trabajo-parrilla-funcionando.mp4" type="video/mp4"></video><figcaption>Interior de parrilla y guillotina en uso</figcaption></figure>
+      <figure class="vid-card"><video controls preload="none" poster="videos/poster1.jpg" playsinline><source src="videos/video1_hero.mp4" type="video/mp4"></video><figcaption>Apertura de guillotina</figcaption></figure>
+      <figure class="vid-card"><video controls preload="none" poster="videos/poster2.jpg" playsinline><source src="videos/video2_instalacion.mp4" type="video/mp4"></video><figcaption>Integrado a la obra desde cero</figcaption></figure>
     </div>
+    <button type="button" class="dya-arrow next" aria-label="Siguiente">›</button>
   </div>
 </section>
 
@@ -1337,89 +1430,16 @@
   </div>
 </section>
 
-<section class="about" id="nosotros">
-  <div class="about-grid">
-    <div class="about-copy">
-      <div class="eyebrow">Quiénes somos</div>
-      <h2 style="margin-bottom:22px;">El fuego tiene<br>su propio diseño</h2>
-      <p>En <strong>Diseño &amp; Alma</strong> fabricamos frentes e interiores de parrilla a medida, pensados para el ritual del asado argentino. Cada proyecto combina acero, diseño moderno y la funcionalidad que un buen asador necesita.</p>
-      <p>Trabajamos con vos desde la idea hasta la instalación: te asesoramos con las medidas, el material y el estilo que mejor se adapte a tu quincho o cocina. Estamos en Villa Ballester, pero hacemos trabajos a domicilio en todo Buenos Aires.</p>
-      <div class="stat-row">
-        <div class="stat"><b>100%</b><span>A medida</span></div>
-        <div class="stat"><b>Buenos Aires</b><span>Trabajos a domicilio</span></div>
-        <div class="stat"><b>+3K</b><span>Seguidores IG</span></div>
-      </div>
-    </div>
-    <div class="ember-frame">
-      <video controls preload="none" poster="videos/poster1.jpg" aria-label="Apertura de guillotina de un frente de parrilla Diseño & Alma"><source src="videos/video1_hero.mp4" type="video/mp4"></video>
-    </div>
-  </div>
-</section>
-
-<section class="catalog" id="catalogo">
-  <div class="section-head">
-    <div class="eyebrow">Trabajos realizados</div>
-    <h2>Cada proyecto, a medida</h2>
-    <p>Proyectos terminados en distintos espacios: se adapta y queda excelente en cualquier contexto.</p>
-  </div>
-  <p class="cat-swipe-hint">Deslizá para ver más →</p>
-  <div class="cat-grid" id="catalogo-fotos">
-
-    <div class="cat-card wide">
-      <img loading="lazy" src="img/catalogo-guillotina.webp" width="960" height="1280" decoding="async" alt="Parrilla con guillotina abierta, hierro y revestimiento de ladrillo">
-      <div class="glow"></div>
-      <h3>Guillotina con aislante térmico</h3>
-      <div class="tag">Controlamos el calor en el interior de tu parrilla</div>
-    </div>
-
-    <div class="cat-card">
-      <img loading="lazy" src="img/catalogo-interior-negro.webp" width="960" height="1280" decoding="async" alt="Frente integral en interior, terminación negra">
-      <div class="glow"></div>
-      <h3>Frente integral en interior</h3>
-      <div class="tag">Adaptamos nuestros frentes a tu parrilla premoldeada</div>
-    </div>
-
-    <div class="cat-card">
-      <img loading="lazy" src="img/catalogo-cajones.webp" width="960" height="1280" decoding="async" alt="Detalle de cajones y herrajes del frente de parrilla">
-      <div class="glow"></div>
-      <h3>Detalle de cajones y puertas</h3>
-      <div class="tag">Herrajes reforzados de primera calidad y con cierre suave</div>
-    </div>
-
-    <div class="cat-card">
-      <img loading="lazy" src="img/catalogo-pileta.webp" width="960" height="1280" decoding="async" alt="Instalación exterior junto a la pileta con mesada y bacha">
-      <div class="glow"></div>
-      <h3>Instalación exterior</h3>
-      <div class="tag">Se adapta y queda excelente en cualquier contexto</div>
-    </div>
-
-    <div class="cat-card">
-      <img loading="lazy" src="img/catalogo-exterior.webp" width="720" height="924" decoding="async" alt="Detalle de terminación en exterior">
-      <div class="glow"></div>
-      <h3>Detalle de terminación en exterior</h3>
-      <div class="tag">Pintura poliuretánica de alta resistencia para uso en intemperie</div>
-    </div>
-
-    <div class="cat-card">
-      <img loading="lazy" src="img/catalogo-obra.webp" width="960" height="1280" decoding="async" alt="Instalación en obra, módulos integrados a la construcción">
-      <div class="glow"></div>
-      <h3>Instalación en obra</h3>
-      <div class="tag">Integrado a la construcción desde cero</div>
-    </div>
-
-  </div>
-  <div class="cat-dots" id="catDots" aria-label="Elegir foto del catálogo"></div>
-</section>
-
 <section class="colors" id="colores">
-  <div class="section-head" style="text-align:center;margin:0 auto 48px;">
+  <div class="section-head" style="text-align:center;margin:0 auto 36px;">
     <div class="eyebrow" style="justify-content:center;">Elegí tu color</div>
     <h2>Animate a ir un poco más allá</h2>
-    <p style="margin:0 auto;">Tu frente, en el color que quieras. Estas son algunas de las terminaciones más elegidas.</p>
+    <p style="margin:0 auto;">Tu frente, en el color que quieras. Estas son las terminaciones más elegidas.</p>
   </div>
-  <div class="colors-grid">
-
-    <div class="color-card">
+  <div class="dya-carousel">
+    <button type="button" class="dya-arrow prev" aria-label="Anterior">‹</button>
+    <div class="dya-track color-track">
+      <div class="color-card">
       <img loading="lazy" class="color-img" src="img/color-blanco.webp" width="735" height="720" decoding="async" alt="Frente de parrilla color blanco">
       <div class="color-card-info">
         <span class="color-swatch" style="background:#f2efe9;"></span>
@@ -1467,117 +1487,53 @@
         </div>
       </div>
     </div>
-
+    </div>
+    <button type="button" class="dya-arrow next" aria-label="Siguiente">›</button>
   </div>
 </section>
 
-<section class="process" id="proceso">
-  <div class="section-head" style="margin-bottom:0;">
-    <div class="eyebrow">Cómo trabajamos</div>
-    <h2>De la idea al asado</h2>
-  </div>
-  <div class="steps">
-    <div class="step">
-      <div class="num">01</div>
-      <h3>Consulta</h3>
-      <p>Nos escribís por WhatsApp y nos contás tu idea, medidas o el estilo que buscás.</p>
+<section class="edificios" id="edificios">
+  <div class="edif-grid">
+    <div class="edif-copy">
+      <div class="eyebrow">Para arquitectos y desarrolladores</div>
+      <h2>Frentes de parrilla para edificios</h2>
+      <p>Hacemos frentes en serie para obras nuevas. Relevamos las medidas de cada unidad en obra, fabricamos todos los frentes con la misma terminación y coordinamos la instalación con la constructora.</p>
+      <ul class="edif-list">
+        <li>📐 Relevamiento de medidas unidad por unidad</li>
+        <li>🏭 Fabricación propia: misma terminación en todo el edificio</li>
+        <li>🗓️ Instalación coordinada con los tiempos de la obra</li>
+        <li>📄 Presupuesto por unidad y por proyecto completo</li>
+      </ul>
+      <p class="edif-caso"><strong>Proyecto en curso:</strong> edificio en Villa Bosch, primeras 10 unidades.</p>
+      <a class="btn btn-primary" href="https://wa.me/5491161502751?text=Hola%21%20Soy%20arquitecto%2Fa%20y%20quiero%20cotizar%20frentes%20de%20parrilla%20para%20un%20edificio." target="_blank" rel="noopener">Cotizar proyecto para edificio <span class="arrow">→</span></a>
     </div>
-    <div class="step">
-      <div class="num">02</div>
-      <h3>Diseño</h3>
-      <p>Te proponemos el material y la terminación que mejor se adapte a tu espacio.</p>
-    </div>
-    <div class="step">
-      <div class="num">03</div>
-      <h3>Fabricación</h3>
-      <p>Construimos tu frente a medida, con materiales de calidad y terminación prolija.</p>
-    </div>
-    <div class="step">
-      <div class="num">04</div>
-      <h3>Instalación</h3>
-      <p>Coordinamos la entrega e instalación en tu quincho o cocina.</p>
+    <div class="edif-fotos">
+      <img loading="lazy" src="img/edificios/vb-1.webp" width="900" height="1200" alt="Relevamiento de medidas en nicho de parrilla de un edificio en obra">
+      <img loading="lazy" src="img/edificios/vb-3.webp" width="900" height="1200" alt="Toma de medidas en unidad de edificio en Villa Bosch">
+      <img loading="lazy" src="img/edificios/vb-2.webp" width="675" height="1200" alt="Relevamiento de medidas en otra unidad del edificio">
+      <video controls muted preload="none" poster="videos/edificio-villa-bosch.jpg" playsinline><source src="videos/edificio-villa-bosch.mp4" type="video/mp4"></video>
     </div>
   </div>
 </section>
 
-<section class="install-video">
-  <div class="section-head" style="margin-bottom:40px;">
-    <div class="eyebrow">Instalación real</div>
-    <h2>Así se integra a tu obra</h2>
-    <p>Trabajamos codo a codo con la construcción para que el frente quede integrado desde cero.</p>
+<section class="about" id="nosotros">
+  <div class="section-head" style="margin-bottom:28px;">
+    <div class="eyebrow">Quiénes somos</div>
+    <h2>El fuego tiene su propio diseño</h2>
+    <p>Fabricamos frentes e interiores de parrilla a medida en Villa Ballester y los instalamos en todo Buenos Aires. Te acompañamos desde la idea hasta el primer asado.</p>
   </div>
-  <div class="install-grid">
-    <div class="install-video-frame">
-      <video controls preload="none" poster="videos/poster2.jpg" aria-label="Video del proceso de instalación de un módulo con bacha"><source src="videos/video2_instalacion.mp4" type="video/mp4"></video>
-    </div>
-    <div class="install-copy">
-      <h3>Cada detalle, pensado</h3>
-      <p>Desde la bacha hasta los herrajes, coordinamos cada módulo con la obra para que todo quede a nivel y prolijo.</p>
-      <a class="btn btn-ghost" href="#presupuesto">Quiero algo así <span class="arrow">→</span></a>
-    </div>
+  <div class="steps compact">
+    <div class="step"><div class="num">01</div><h3>Consulta</h3><p>Nos mandás tus medidas o una foto de tu parrilla.</p></div>
+    <div class="step"><div class="num">02</div><h3>Diseño</h3><p>Te proponemos material, color y equipos.</p></div>
+    <div class="step"><div class="num">03</div><h3>Fabricación</h3><p>Lo hacemos a medida en nuestro taller.</p></div>
+    <div class="step"><div class="num">04</div><h3>Instalación</h3><p>Lo colocamos en tu casa, donde estés.</p></div>
   </div>
-</section>
-
-<section class="why-us">
-  <div class="section-head" style="margin-bottom:48px;">
-    <div class="eyebrow">Por qué elegirnos</div>
-    <h2>La diferencia está en el detalle</h2>
+  <div class="why-pills">
+    <span>📐 100% a medida</span><span>🚚 A domicilio en todo Buenos Aires</span><span>💬 Respondemos en el día</span><span>📝 Presupuesto sin cargo</span>
   </div>
-  <div class="why-grid">
-    <div class="why-card">
-      <div class="why-icon">📐</div>
-      <h3>100% a medida</h3>
-      <p>Cada frente se diseña y fabrica según las medidas exactas de tu espacio.</p>
-    </div>
-    <div class="why-card">
-      <div class="why-icon">🚚</div>
-      <h3>A domicilio en todo Buenos Aires</h3>
-      <p>Estamos en Villa Ballester, pero vamos hasta tu casa donde estés.</p>
-    </div>
-    <div class="why-card">
-      <div class="why-icon">💬</div>
-      <h3>Respondemos en el día</h3>
-      <p>Atención directa por WhatsApp, sin vueltas.</p>
-    </div>
-    <div class="why-card">
-      <div class="why-icon">📝</div>
-      <h3>Presupuesto sin cargo</h3>
-      <p>Contanos tu proyecto y te asesoramos sin compromiso.</p>
-    </div>
-  </div>
-</section>
-
-<section class="contact" id="contacto">
-  <div class="eyebrow" style="justify-content:center;">Contacto</div>
-  <h2>Armemos tu<br>frente de parrilla</h2>
-  <p>Contanos tu idea y te asesoramos con el diseño, el material y la instalación.</p>
-  <div class="hero-ctas">
-    <a class="btn btn-primary" href="https://wa.me/5491161502751?text=Hola%21%20Vengo%20de%20disenoyalma.com.ar%20y%20quiero%20cotizar%20un%20frente%20de%20parrilla." target="_blank" rel="noopener">
-      Escribinos por WhatsApp <span class="arrow">→</span>
-    </a>
+  <div class="hero-ctas" style="justify-content:center;margin-top:36px;">
+    <a class="btn btn-primary" href="#presupuesto">Pedí tu presupuesto <span class="arrow">→</span></a>
     <a class="btn btn-ghost" href="https://www.instagram.com/frentes.dya" target="_blank" rel="noopener">Ver Instagram</a>
-  </div>
-</section>
-
-<section class="client-testimonial">
-  <div class="section-head" style="text-align:center;margin:0 auto 40px;">
-    <div class="eyebrow" style="justify-content:center;">Lo que dicen nuestros clientes</div>
-    <h2>"La verdad que otro nivel"</h2>
-    <p style="margin:0 auto;">Así reaccionó uno de nuestros clientes al ver su frente terminado.</p>
-  </div>
-  <div class="testimonial-wrap">
-    <div class="testimonial-video-frame">
-      <video id="clientVideo" controls muted preload="none" poster="videos/poster4_hd.jpg" playsinline aria-label="Cliente real mostrando su frente de parrilla terminado">
-        <source src="videos/video4_cliente_hd.mp4" type="video/mp4">
-      </video>
-      <button type="button" id="clientUnmute" class="testimonial-unmute">🔇 Activar sonido</button>
-    </div>
-    <div class="testimonial-cta" id="clientCta">
-      <p>¿Querés una reacción <strong>así</strong> en tu casa?</p>
-      <a class="btn btn-primary" href="#presupuesto" id="clientCtaBtn">
-        Pedí tu presupuesto <span class="arrow">→</span>
-      </a>
-    </div>
   </div>
 </section>
 
@@ -1759,16 +1715,6 @@
 
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
-(function(){
-  var fin = new Date('2026-11-25T00:00:00-03:00');
-  var ahora = new Date();
-  if (ahora >= fin) return;
-  document.body.classList.add('xmas-on');
-  var c = document.getElementById('xmasCount');
-  if (!c) return;
-  var dias = Math.ceil((fin - ahora) / 86400000);
-  c.textContent = dias <= 1 ? '⏳ ¡Último día para encargar!' : '⏳ Quedan ' + dias + ' días para encargar';
-})();
 
 /* ---------- Conexión con la base de leads (Google Sheets) ---------- */
 const LEADS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzvsNAAS-RcwciVrTMWVnfS2eluzDQ44kluPCYJaUdrOCryb7fd4v-z4tT8_9wJRxoI/exec';
@@ -2290,5 +2236,30 @@ function tick(){
 tick();
 </script>
 
+
+<script>
+  /* Flechas de los carruseles y comparador antes/después */
+  (function(){
+    document.querySelectorAll('.dya-carousel').forEach(function(c){
+      var t = c.querySelector('.dya-track');
+      if(!t) return;
+      function paso(){ var f = t.firstElementChild; return f ? f.offsetWidth + 16 : 300; }
+      var p = c.querySelector('.dya-arrow.prev'), n = c.querySelector('.dya-arrow.next');
+      if(p) p.addEventListener('click', function(){ t.scrollBy({left:-paso(), behavior:'smooth'}); });
+      if(n) n.addEventListener('click', function(){ t.scrollBy({left:paso(), behavior:'smooth'}); });
+    });
+    document.querySelectorAll('.vid-track video').forEach(function(v, i, all){
+      v.addEventListener('play', function(){ all.forEach(function(o){ if(o !== v) o.pause(); }); });
+    });
+    document.querySelectorAll('.ba').forEach(function(ba){
+      var r = ba.querySelector('input'), b = ba.querySelector('.ba-before'), h = ba.querySelector('.ba-handle');
+      function set(){ var v = r.value; b.style.clipPath = 'inset(0 ' + (100 - v) + '% 0 0)'; h.style.left = v + '%'; }
+      r.addEventListener('input', set); set();
+    });
+  })();
+</script>
+<script>
+  (function(){ if(new Date() < new Date('2027-01-07T00:00:00-03:00')) document.body.classList.add('xmas-on'); })();
+</script>
 </body>
 </html>
